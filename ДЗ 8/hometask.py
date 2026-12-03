@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 import re
 import matplotlib.pyplot as plt
+import os
 
 
 def process_image(image_path=None):
@@ -64,8 +65,9 @@ def process_image(image_path=None):
         plt.grid(color='red', linestyle='-', linewidth=0.5)
         plt.xticks(np.arange(-.5, W, 1), [])
         plt.yticks(np.arange(-.5, downsampled_matrix.shape[0], 1), [])
+        plt.savefig("result.png", bbox_inches='tight', dpi=150)
         plt.show()
     else:
         print("Изображение слишком маленькое для поиска паттерна 3x3.")
 
-process_image(image_path="img_examples/example1.png")
+process_image(image_path="img_examples/example3.png")
